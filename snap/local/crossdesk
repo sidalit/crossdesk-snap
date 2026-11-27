@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+# In a Wayland session use the desktop's consent prompt for capture.
+if [ "${XDG_SESSION_TYPE:-}" = wayland ]; then
+    export CROSSDESK_SCREEN_BACKEND=wayland
+fi
+
+export XDG_CACHE_HOME="$SNAP_USER_COMMON/.cache"
+export LD_LIBRARY_PATH="$SNAP/usr/lib/crossdesk${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$SNAP/usr/lib/crossdesk/crossdesk-bin" "$@"

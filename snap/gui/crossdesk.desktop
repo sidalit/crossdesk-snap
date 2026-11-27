@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CrossDesk
+Comment=Share and control remote desktops
+Exec=crossdesk
+Icon=${SNAP}/meta/gui/crossdesk.png
+StartupWMClass=crossdesk
+Terminal=false
+Categories=Network;RemoteAccess;

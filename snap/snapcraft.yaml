@@ -1,0 +1,72 @@
+name: crossdesk
+base: core26
+version: '1.7.7-20261124'
+title: CrossDesk
+icon: snap/gui/crossdesk.png
+summary: Share and control remote desktops
+description: |
+  CrossDesk connects you to remote desktops over a local network or the
+  internet. Share your own desktop, control another computer, listen to
+  remote audio and transfer files through the session toolbar.
+
+  A Wayland host needs a desktop portal that supports screen sharing and
+  remote control. Approve access when prompted.
+license: GPL-3.0-only
+grade: stable
+confinement: strict
+website: https://www.crossdesk.cn
+source-code:
+  - https://github.com/kunkundi/crossdesk
+  - https://github.com/sidalit/crossdesk-snap
+issues:
+  - https://github.com/kunkundi/crossdesk/issues
+  - https://github.com/sidalit/crossdesk-snap/issues
+contact: https://github.com/sidalit/crossdesk-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  crossdesk:
+    command: bin/crossdesk
+    extensions: [gnome]
+    plugs:
+      - audio-playback
+      - audio-record
+      - home
+      - network
+      - network-bind
+      - removable-media
+      - unity7
+    environment:
+      PULSE_COOKIE: $SNAP_REAL_HOME/.config/pulse/cookie
+
+parts:
+  crossdesk:
+    plugin: dump
+    source:
+      - to amd64: https://github.com/kunkundi/crossdesk/releases/download/v$SNAPCRAFT_PROJECT_VERSION/crossdesk-linux-amd64-v$SNAPCRAFT_PROJECT_VERSION.deb
+      - to arm64: https://github.com/kunkundi/crossdesk/releases/download/v$SNAPCRAFT_PROJECT_VERSION/crossdesk-linux-arm64-v$SNAPCRAFT_PROJECT_VERSION.deb
+    source-type: deb
+    stage-packages:
+      - libxkbcommon-x11-0
+    override-build: |
+      craftctl default
+      install -Dm755 "$CRAFT_PROJECT_DIR/snap/local/crossdesk" "$CRAFT_PART_INSTALL/bin/crossdesk"
+      install -Dm644 "$CRAFT_PROJECT_DIR/snap/gui/crossdesk.png" \
+        "$CRAFT_PART_INSTALL/usr/lib/crossdesk/apps/desktop/resources/linux/crossdesk_256x256.png"
+    prime:
+      - -usr/bin/CrossDesk
+      - -usr/bin/crossdesk
+      - -usr/lib/crossdesk/crossdesk_updater
+      - -usr/lib/crossdesk/package-name
+      - -usr/share/applications
+      - -usr/share/icons
+
+  upstream-license:
+    plugin: dump
+    source: https://raw.githubusercontent.com/kunkundi/crossdesk/v$SNAPCRAFT_PROJECT_VERSION/LICENSE
+    source-type: file
+    organize:
+      LICENSE: usr/share/doc/crossdesk/LICENSE
