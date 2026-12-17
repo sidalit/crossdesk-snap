@@ -61,4 +61,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging: [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/crossdesk-snap/blob/main/LICENSE).
