@@ -1,6 +1,6 @@
 name: crossdesk
 base: core26
-version: '1.7.13-2-20261219'
+version: '1.7.13-3-20261220'
 title: CrossDesk
 icon: snap/gui/crossdesk.png
 summary: Share and control remote desktops
